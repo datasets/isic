@@ -226,7 +226,7 @@
           "x": {
             "field": "classes",
             "type": "quantitative",
-            "title": "Industry classes (4-digit codes)"
+            "title": "Classes (4-digit codes)"
           },
           "tooltip": [
             {
