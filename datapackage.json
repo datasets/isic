@@ -1,7 +1,7 @@
 {
   "name": "isic",
   "title": "ISIC industry classification codes",
-  "description": "The UN's International Standard Industrial Classification of all economic activities, the reference behind NACE and most national industry codes: every code and title in Rev.4 and the new Rev.5, with Rev.5's notes on what each includes and excludes.",
+  "description": "Manufacturing holds 141 of the 463 industry classes in ISIC Rev.5, the UN's International Standard Industrial Classification and the reference behind NACE and most national industry codes. Every code and title in Rev.4 and the new Rev.5, with Rev.5's notes on what each class includes and excludes.",
   "keywords": [
     "isic codes",
     "industry classification",

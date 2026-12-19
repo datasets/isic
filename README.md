@@ -1,4 +1,4 @@
-The UN's International Standard Industrial Classification of all economic activities (ISIC), the reference behind NACE and most national industry codes: every code and title in Rev.4 and the new Rev.5, with Rev.5's notes on what each includes and excludes. From the UN Statistics Division.
+Manufacturing holds 141 of the 463 industry classes in ISIC Rev.5, the UN's International Standard Industrial Classification and the reference behind NACE and most national industry codes. The UN's International Standard Industrial Classification of all economic activities (ISIC), the reference behind NACE and most national industry codes: every code and title in Rev.4 and the new Rev.5, with Rev.5's notes on what each includes and excludes. From the UN Statistics Division.
 
 This is a frozen snapshot, retrieved on 19 December 2026 (see Upkeep).
 
