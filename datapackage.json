@@ -1,0 +1,245 @@
+{
+  "name": "isic",
+  "title": "ISIC industry classification codes",
+  "description": "The UN's International Standard Industrial Classification of all economic activities, the reference behind NACE and most national industry codes: every code and title in Rev.4 and the new Rev.5, with Rev.5's notes on what each includes and excludes.",
+  "keywords": [
+    "isic codes",
+    "industry classification",
+    "isic rev 4",
+    "isic rev 5",
+    "economic activity codes",
+    "un statistics division"
+  ],
+  "licenses": [
+    {
+      "name": "UN terms",
+      "title": "UN Statistics Division. UNSD's data terms: \"All data and metadata provided on UNdata's website are available free of charge and may be copied freely, duplicated and further distributed provided that UNdata is cited as the reference.\" (The files come from unstats.un.org, whose general un.org terms allow personal, non-commercial use without redistribution; this public standard is republished unchanged under UNSD's data terms.) Codes and titles of this international standard are reproduced unchanged.",
+      "path": "https://data.un.org/Host.aspx?Content=UNdataUse"
+    }
+  ],
+  "sources": [
+    {
+      "title": "UN Statistics Division, ISIC Rev.4 structure (English)",
+      "path": "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/ISIC_Rev_4_english_structure.Txt"
+    },
+    {
+      "title": "UN Statistics Division, ISIC Rev.5 structure (English)",
+      "path": "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/ISIC_Rev_5_english_structure.xlsx"
+    },
+    {
+      "title": "UN Statistics Division, ISIC Rev.5 explanatory notes (11 March 2024)",
+      "path": "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/ISIC5_Exp_Notes_11Mar2024.xlsx"
+    },
+    {
+      "title": "UN Statistics Division, economic classifications",
+      "path": "https://unstats.un.org/unsd/classifications/Econ/isic"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "status": "enriched",
+  "resources": [
+    {
+      "path": "data/isic-rev5.csv",
+      "name": "rev5",
+      "title": "ISIC Rev.5 codes, titles and explanatory notes",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code"
+        ],
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "ISIC Rev.5 code: a section letter, or a 2-digit division, 3-digit group or 4-digit class."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title of the section, division, group or class."
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "description": "section, division, group or class.",
+            "constraints": {
+              "enum": [
+                "section",
+                "division",
+                "group",
+                "class"
+              ]
+            }
+          },
+          {
+            "name": "section",
+            "type": "string",
+            "description": "Section letter the code belongs to."
+          },
+          {
+            "name": "parent",
+            "type": "string",
+            "description": "Code one level up (empty for sections)."
+          },
+          {
+            "name": "introductory_text",
+            "type": "string",
+            "description": "Introductory text, where the UN gives one."
+          },
+          {
+            "name": "includes",
+            "type": "string",
+            "description": "What the code includes."
+          },
+          {
+            "name": "includes_also",
+            "type": "string",
+            "description": "Activities it also includes."
+          },
+          {
+            "name": "excludes",
+            "type": "string",
+            "description": "What it excludes, with the code to use instead."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/isic-rev4.csv",
+      "name": "rev4",
+      "title": "ISIC Rev.4 codes and titles",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code"
+        ],
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "ISIC Rev.4 code: a section letter, or a 2-digit division, 3-digit group or 4-digit class."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title of the section, division, group or class."
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "description": "section, division, group or class.",
+            "constraints": {
+              "enum": [
+                "section",
+                "division",
+                "group",
+                "class"
+              ]
+            }
+          },
+          {
+            "name": "section",
+            "type": "string",
+            "description": "Section letter the code belongs to."
+          },
+          {
+            "name": "parent",
+            "type": "string",
+            "description": "Code one level up (empty for sections)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "classes-by-section",
+      "title": "Manufacturing holds 141 of the 463 industry classes in ISIC Rev.5",
+      "description": "Number of 4-digit classes in each ISIC Rev.5 section. Rev.5 has 22 sections and 463 classes, against 21 sections and 419 classes in Rev.4.",
+      "resources": [
+        "rev5"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 480,
+        "transform": [
+          {
+            "calculate": "datum.level === 'section' ? datum.title : null",
+            "as": "stitle"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "stitle",
+                "as": "section_title"
+              }
+            ],
+            "groupby": [
+              "section"
+            ]
+          },
+          {
+            "filter": "datum.level === 'class'"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "classes"
+              }
+            ],
+            "groupby": [
+              "section",
+              "section_title"
+            ]
+          },
+          {
+            "calculate": "datum.section + '  ' + (length(datum.section_title) > 48 ? slice(datum.section_title, 0, 46) + '…' : datum.section_title)",
+            "as": "label"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "label",
+            "type": "nominal",
+            "sort": {
+              "field": "section"
+            },
+            "title": null,
+            "axis": {
+              "labelLimit": 340
+            }
+          },
+          "x": {
+            "field": "classes",
+            "type": "quantitative",
+            "title": "Industry classes (4-digit codes)"
+          },
+          "tooltip": [
+            {
+              "field": "section_title",
+              "title": "Section"
+            },
+            {
+              "field": "classes",
+              "title": "Classes"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
