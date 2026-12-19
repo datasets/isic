@@ -203,7 +203,7 @@
             ]
           },
           {
-            "calculate": "datum.section + '  ' + {'A': 'Agriculture, forestry, fishing', 'B': 'Mining and quarrying', 'C': 'Manufacturing', 'D': 'Electricity, gas, steam, air con', 'E': 'Water, sewerage and waste', 'F': 'Construction', 'G': 'Wholesale and retail trade', 'H': 'Transportation and storage', 'I': 'Accommodation and food service', 'J': 'Publishing and content', 'K': 'Telecoms and computing', 'L': 'Financial and insurance', 'M': 'Real estate', 'N': 'Professional, scientific, technical', 'O': 'Administrative and support', 'P': 'Public administration, defence', 'Q': 'Education', 'R': 'Health and social work', 'S': 'Arts, sports and recreation', 'T': 'Other service activities', 'U': 'Households as employers', 'V': 'Extraterritorial organizations'}[datum.section]",
+            "calculate": "datum.section + '  ' + {'A': 'Agriculture, forestry, fishing', 'B': 'Mining and quarrying', 'C': 'Manufacturing', 'D': 'Electricity, gas and steam', 'E': 'Water, sewerage and waste', 'F': 'Construction', 'G': 'Wholesale and retail trade', 'H': 'Transportation and storage', 'I': 'Accommodation and food service', 'J': 'Publishing and content', 'K': 'Telecoms and computing', 'L': 'Financial and insurance', 'M': 'Real estate', 'N': 'Professional, scientific, technical', 'O': 'Administrative and support', 'P': 'Public administration, defence', 'Q': 'Education', 'R': 'Health and social work', 'S': 'Arts, sports and recreation', 'T': 'Other service activities', 'U': 'Households as employers', 'V': 'Extraterritorial organizations'}[datum.section]",
             "as": "label"
           }
         ],
