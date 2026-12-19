@@ -42,6 +42,54 @@
   "status": "enriched",
   "resources": [
     {
+      "path": "data/isic-rev4.csv",
+      "name": "rev4",
+      "title": "ISIC Rev.4 codes and titles",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code"
+        ],
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "ISIC Rev.4 code: a section letter, or a 2-digit division, 3-digit group or 4-digit class."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title of the section, division, group or class."
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "description": "section, division, group or class.",
+            "constraints": {
+              "enum": [
+                "section",
+                "division",
+                "group",
+                "class"
+              ]
+            }
+          },
+          {
+            "name": "section",
+            "type": "string",
+            "description": "Section letter the code belongs to."
+          },
+          {
+            "name": "parent",
+            "type": "string",
+            "description": "Code one level up (empty for sections)."
+          }
+        ]
+      }
+    },
+    {
       "path": "data/isic-rev5.csv",
       "name": "rev5",
       "title": "ISIC Rev.5 codes, titles and explanatory notes",
@@ -105,54 +153,6 @@
             "name": "excludes",
             "type": "string",
             "description": "What it excludes, with the code to use instead."
-          }
-        ]
-      }
-    },
-    {
-      "path": "data/isic-rev4.csv",
-      "name": "rev4",
-      "title": "ISIC Rev.4 codes and titles",
-      "mediatype": "text/csv",
-      "format": "csv",
-      "encoding": "utf-8",
-      "schema": {
-        "primaryKey": [
-          "code"
-        ],
-        "fields": [
-          {
-            "name": "code",
-            "type": "string",
-            "description": "ISIC Rev.4 code: a section letter, or a 2-digit division, 3-digit group or 4-digit class."
-          },
-          {
-            "name": "title",
-            "type": "string",
-            "description": "Title of the section, division, group or class."
-          },
-          {
-            "name": "level",
-            "type": "string",
-            "description": "section, division, group or class.",
-            "constraints": {
-              "enum": [
-                "section",
-                "division",
-                "group",
-                "class"
-              ]
-            }
-          },
-          {
-            "name": "section",
-            "type": "string",
-            "description": "Section letter the code belongs to."
-          },
-          {
-            "name": "parent",
-            "type": "string",
-            "description": "Code one level up (empty for sections)."
           }
         ]
       }
